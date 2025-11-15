@@ -1,11 +1,14 @@
 from assistant import Assistant
 from piper import SynthesisConfig
+from tools import play_russian, get_weather
 
 
 if __name__ == '__main__':
-    assistant = Assistant("config.conf")
+    tools = [play_russian, get_weather]
+    assistant = Assistant("config.conf", tools)
 
     while True:
         assistant.recorder.text(assistant.process_text)
-        response = assistant.api_call(assistant.current_query)
-        assistant.play_response(response.output[1].content[0].text)
+        response = assistant.run_agent(assistant.current_query)
+        print(response)
+        #assistant.play_response(response)
